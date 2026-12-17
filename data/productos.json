@@ -811,5 +811,25 @@
       "/assets/img/productos/058b6bee-8d69-4cb6-b0b4-f79a05994e20.jpg",
       "/assets/img/productos/f135d44f-e144-4f9d-8300-643fb0403be9.jpg"
     ]
+  },
+  {
+    "id": "a0018a6d-aa09-4c75-ace3-51e33f2df39b",
+    "marca": "CWD",
+    "modelo": "Clásica",
+    "talla": "17”",
+    "categoria": "Monturas",
+    "estado": "vendida",
+    "titular": "Montura CWD Clásica 17”",
+    "descripcion": "",
+    "fecha": "2026-12-17",
+    "checkoutUrl": "",
+    "precio": 1000,
+    "novedad": true,
+    "destacado": false,
+    "especificaciones": [],
+    "fotos": [
+      "/assets/img/productos/dc25b863-ac08-4211-b3a1-0c23c5d3e325.jpg",
+      "/assets/img/productos/c56e3789-534f-4fb4-a415-23d3d4e8899f.jpg"
+    ]
   }
 ]
