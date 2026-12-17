@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <style>body{padding-bottom:env(safe-area-inset-bottom)}button{touch-action:manipulation}html{touch-action:manipulation}body nav{flex-wrap:wrap}body .admin-editor footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}body #notice{position:sticky;top:0;z-index:2}body .admin-editor input[type=file]{max-width:100%}body .admin-editor input[type=date]{min-width:0}body .admin-editor select{min-width:0}body .admin-editor fieldset{max-width:100%}body #welcome{margin-top:9vh}body #welcome img{width:80px;height:80px;object-fit:contain}</style>
-<title>EquiSelection · Mi catálogo</title>
+<title>Mi catálogo | EquiSelection</title>
 <style>.admin-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-bottom: 1rem; }
 .admin-controls [hidden] { display: none; }
 .admin-controls [role="status"] { margin: 0; font-size: .9rem; }
@@ -84,9 +84,9 @@
 .admin-editor .admin-photos img:is([src$="058b6bee-8d69-4cb6-b0b4-f79a05994e20.jpg"],[src$="f135d44f-e144-4f9d-8300-643fb0403be9.jpg"],[src$="dc25b863-ac08-4211-b3a1-0c23c5d3e325.jpg"],[src$="c56e3789-534f-4fb4-a415-23d3d4e8899f.jpg"]){aspect-ratio:3/4;width:auto;max-width:100%;justify-self:center;object-fit:cover}
 article img{object-fit:contain;background:white;aspect-ratio:3/4}
 article img:is([src$="058b6bee-8d69-4cb6-b0b4-f79a05994e20.jpg"],[src$="f135d44f-e144-4f9d-8300-643fb0403be9.jpg"],[src$="dc25b863-ac08-4211-b3a1-0c23c5d3e325.jpg"],[src$="c56e3789-534f-4fb4-a415-23d3d4e8899f.jpg"]){object-fit:cover}
-</style><body><div hidden id="notice">Modo de prueba · Los cambios se pierden al recargar y no afectan a la tienda.</div>
+</style><body><div hidden id="notice">Modo de prueba. Los cambios se pierden al recargar y no afectan a la tienda.</div>
 <nav>EquiSelection <a style="font:14px system-ui;color:inherit" href="https://equiselection.viles.es/#catalogo" target="_blank" rel="noopener">Ver tienda ↗</a><button hidden id="exit">Salir</button></nav>
-<main><section id="welcome"><img src="/assets/img/isotipo.png" alt=""><h1>Tu tienda</h1><small>Acceso privado · Administración</small><p>Al guardar, publicas en <b>equiselection.viles.es</b>. Los cambios pueden tardar unos minutos en aparecer.</p><button class="primary" id="login">Entrar como administrador</button></section>
+<main><section id="welcome"><img src="/assets/img/isotipo.png" alt=""><h1>Tu tienda</h1><small>Administración privada</small><p>Al guardar, publicas en <b>equiselection.viles.es</b>. Los cambios pueden tardar unos minutos en aparecer.</p><button class="primary" id="login">Entrar como administrador</button></section>
 <section hidden id="panel"><div class="line"><h1>Mi catálogo</h1><button class="primary" id="add">＋ Nuevo artículo</button></div>
 <input type="search" id="search" placeholder="Buscar marca, modelo, categoría o talla" aria-label="Buscar artículos"><div id="tabs"></div><div id="grid"></div></section><div role="status" id="status"></div></main>
 <script type="module">
@@ -182,7 +182,7 @@ const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'
 let checkId=0;
 function saved(product){
  const id=++checkId,notice=$('notice');
- notice.textContent='Guardado en GitHub · Comprobando la tienda…';
+ notice.textContent='Guardado en GitHub. Comprobando la tienda…';
  async function verify(n){
   if(id!==checkId)return;
   try{
@@ -191,7 +191,7 @@ function saved(product){
    const item=productsFrom(await r.json()).find(x=>x.id===product.id);
    if(id!==checkId)return;
    if(JSON.stringify(item)===JSON.stringify(product)){
-    notice.textContent='✓ Publicado en la tienda · '+product.marca+' '+product.modelo+' '+product.talla+' · '+product.estado+(product.estado==='vendida'?'':' · '+product.precio+' €');
+    notice.textContent='✓ Publicado en la tienda. '+product.marca+' '+product.modelo+' '+product.talla+', '+product.estado+(product.estado==='vendida'?'':' por '+product.precio+' €');
     return
    }
   }catch{}
@@ -202,7 +202,7 @@ function saved(product){
  verify(0)
 }
 function start(){
- $('welcome').hidden=true;$('panel').hidden=false;$('notice').hidden=false;$('notice').textContent='Tienda real · Guardar publica los cambios en la web';$('exit').hidden=!!demo;render()
+ $('welcome').hidden=true;$('panel').hidden=false;$('notice').hidden=false;$('notice').textContent='Al guardar, los cambios se publican en la tienda.';$('exit').hidden=!!demo;render()
 }
 $('exit').onclick=()=>location.reload();
 $('login').onclick=()=>{
@@ -230,7 +230,7 @@ function render(){
  if(path){const img=new Image();img.alt='';img.src=previews.get(path)||'https://equiselection.viles.es/'+path.replace(/^\//,'');img.onerror=()=>img.replaceWith('Sin foto');full.firstChild.replaceWith(img)}
  const badge=full.querySelector('span');badge.className=p.estado;badge.textContent=labels[states.indexOf(p.estado)]||p.estado;
  full.querySelector('b').textContent=p.marca;
- full.querySelector('small').textContent=[p.modelo,p.talla].filter(Boolean).join(' · ');
+ full.querySelector('small').textContent=[p.modelo,p.talla].filter(Boolean).join(', ');
  quick.firstChild.textContent=p.precio?new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:0}).format(p.precio):'Sin precio';
  full.onclick=()=>edit(p);quick.onclick=()=>price(p);grid.append(card)
  }
