@@ -1,0 +1,463 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="apple-touch-icon" href="/assets/img/isotipo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EquiSelection">
+<meta name="theme-color" content="#faf9f6">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<style>body{padding-bottom:env(safe-area-inset-bottom)}button{touch-action:manipulation}html{touch-action:manipulation}body nav{flex-wrap:wrap}body .admin-editor footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}body #notice{position:sticky;top:0;z-index:2}body .admin-editor input[type=file]{max-width:100%}body .admin-editor input[type=date]{min-width:0}body .admin-editor select{min-width:0}body .admin-editor fieldset{max-width:100%}body #welcome{margin-top:9vh}body #welcome img{width:80px;height:80px;object-fit:contain}</style>
+<title>EquiSelection · Mi catálogo</title>
+<style>.admin-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-bottom: 1rem; }
+.admin-controls [hidden] { display: none; }
+.admin-controls [role="status"] { margin: 0; font-size: .9rem; }
+.admin-controls button,
+.admin-menu summary,
+.admin-menu button,
+.admin-editor button {
+  min-height: 44px;
+  padding: .55rem .8rem;
+  border: 1px solid #aab2bf;
+  border-radius: .55rem;
+  background: #fff;
+  color: #132034;
+  font: inherit;
+  cursor: pointer;
+}
+.admin-controls [data-add], .admin-editor [type="submit"] { background: #132034; color: #fff; }
+.admin-card { position: relative; display: grid; min-width: 0; }
+.admin-menu { position: absolute; z-index: 2; top: .65rem; right: .65rem; }
+.admin-menu summary { display: grid; width: 44px; padding: 0; place-items: center; list-style: none; font-size: 1.4rem; }
+.admin-menu summary::-webkit-details-marker { display: none; }
+.admin-menu button { position: absolute; top: calc(100% + .3rem); right: 0; }
+.admin-editor {
+  width: min(38rem, calc(100% - 1.5rem));
+  max-height: min(48rem, calc(100dvh - 1.5rem));
+  margin: auto;
+  padding: 0;
+  border: 1px solid #d5d9de;
+  border-radius: .85rem;
+  background: #fff;
+  color: #132034;
+}
+.admin-editor::backdrop { background: #132034aa; }
+.admin-editor fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.admin-editor header, .admin-editor footer { position: sticky; z-index: 1; background: #fff; padding: .75rem 1rem; }
+.admin-editor header { top: 0; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #d5d9de; }
+.admin-editor footer { bottom: 0; border-top: 1px solid #d5d9de; }
+.admin-editor footer button { width: 100%; }
+.admin-editor h2 { margin: 0; font-size: 1.25rem; }
+.admin-editor [role="alert"] { margin: 0 0 .5rem; }
+.admin-editor [role="alert"]:empty { display: none; }
+.admin-body { display: grid; gap: .85rem; padding: 1rem; }
+.admin-body label { display: block; min-width: 0; font-weight: 600; }
+.admin-body input:not([type="checkbox"]), .admin-body select, .admin-body textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: .25rem;
+  padding: .5rem;
+  border: 1px solid #8993a0;
+  border-radius: .4rem;
+  background: #fff;
+  color: #132034;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+}
+.admin-fields, .admin-spec { display: grid; gap: .65rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.admin-extra > :not(summary) { margin-top: .6rem; }
+.admin-spec { grid-template-columns: repeat(2, minmax(0, 1fr)) auto; align-items: end; margin-bottom: .5rem; }
+.admin-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; padding: 0; list-style: none; }
+.admin-photos li { display: grid; gap: .25rem; }
+.admin-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .5rem; }
+.admin-editor button:disabled { opacity: .65; cursor: default; }
+</style>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#362b25;font:15px system-ui}main,nav{width:min(1060px,92%);margin:auto}nav,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}nav{height:74px;border-bottom:1px solid #ded9d1;font:23px Georgia}button,input{font:inherit;color:inherit}button,summary{cursor:pointer}button,#search{background:white;border:1px solid #ded9d1;border-radius:24px;padding:11px 16px;font-weight:600}button:hover{border-color:#735943}nav button{font:14px system-ui}h1{font:normal clamp(30px,5vw,46px) Georgia;letter-spacing:-1px;margin:26px 0 18px}.primary,.admin-editor button[type=submit],.on{background:#392e27;color:white;border-color:transparent}.primary{padding:13px 20px}#search{width:100%;font-weight:400;font-size:16px}#tabs{display:flex;gap:7px;overflow:auto;padding:14px 0 20px}#tabs button{white-space:nowrap;font-size:14px}#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px;padding-bottom:60px}article{min-width:0;background:white;border-radius:17px;overflow:hidden;border:1px solid #e8e4de}article button{border:0;text-align:left;width:100%;border-radius:0;padding:0;display:block;position:relative}article img,.empty{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;background:#eeeae2}article span{position:absolute;top:10px;left:9px;font-size:11px;padding:5px 9px;border-radius:18px;background:#fff9}.disponible{background:#e2f5e7;color:#23583a}.reservada{background:#ffedc7}.vendida{background:#eee}article b,article small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:10px 12px 4px;font-size:17px}article small{font-size:13px;font-weight:400;margin:0 12px 12px;color:#71675f}article button+button{border-top:1px solid #eee;padding:13px 12px;display:flex;justify-content:space-between;align-items:center}i{font-style:normal;color:#72665c;font-size:12px}#welcome{max-width:435px;text-align:center;margin:15vh auto;line-height:1.6}#notice{background:#dcebf6;padding:10px;text-align:center;font-size:13px}#status:not(:empty){position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#342c27;color:white;border-radius:15px;padding:15px;width:max-content;max-width:90%;z-index:3}.admin-body{grid-template-columns:minmax(0,1fr)}.admin-body section{order:-1}.admin-body section p{font-size:13px}.admin-editor h2{font:24px Georgia}.admin-editor{color:#392e27}.admin-photos li{min-width:0}.admin-photos button{font-size:13px;padding:4px}body:has(dialog[open]){overflow:hidden}
+@media(max-width:850px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}.primary{font-size:14px;padding:12px}article button+button{font-size:14px;padding:12px 8px}#tabs button{padding:10px}nav{height:60px}.admin-fields label{font-size:13px}}
+</style>
+<body><div hidden id="notice">Modo de prueba · Los cambios se pierden al recargar y no afectan a la tienda.</div>
+<nav>EquiSelection <a style="font:14px system-ui;color:inherit" href="https://equiselection.viles.es/#catalogo" target="_blank" rel="noopener">Ver tienda ↗</a><button hidden id="exit">Salir</button></nav>
+<main><section id="welcome"><img src="/assets/img/isotipo.png" alt=""><h1>Tu tienda</h1><small>Acceso privado · Administración</small><p>Al guardar, publicas en <b>equiselection.viles.es</b>. Los cambios pueden tardar unos minutos en aparecer.</p><button class="primary" id="login">Entrar como administrador</button></section>
+<section hidden id="panel"><div class="line"><h1>Mi catálogo</h1><button class="primary" id="add">＋ Nuevo artículo</button></div>
+<input type="search" id="search" placeholder="Buscar marca, modelo, categoría o talla" aria-label="Buscar artículos"><div id="tabs"></div><div id="grid"></div></section><div role="status" id="status"></div></main>
+<script type="module">
+const owner = 'NataliaVilNov';
+const name = 'Equiselection';
+const branch = 'main';
+const catalogPath = 'data/productos.json';
+
+function productsFrom(data) {
+  const products = Array.isArray(data) ? data : data?.productos;
+  if (!Array.isArray(products)) throw new Error('El formato del catálogo no es válido.');
+  return products;
+}
+
+function applyProduct(data, original, product) {
+  const products = [...productsFrom(data)];
+  const index = products.findIndex(item => item.id === product.id);
+  if (original) {
+    if (index < 0 || JSON.stringify(products[index]) !== JSON.stringify(original)) {
+      throw new Error('Esta ficha ha cambiado en GitHub. Cierra el editor y vuelve a abrirla.');
+    }
+    products[index] = product;
+  } else {
+    if (index >= 0) throw new Error('Ya existe una ficha con ese identificador.');
+    products.push(product);
+  }
+  return Array.isArray(data) ? products : { ...data, productos: products };
+}
+
+function toBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.slice(reader.result.indexOf(',') + 1));
+    reader.onerror = () => reject(new Error('No se pudo leer uno de los archivos.'));
+    reader.readAsDataURL(blob);
+  });
+}
+
+function connect(token) {
+ const base='https://api.github.com/repos/'+owner+'/'+name;
+ async function api(path,method='GET',body){
+   let r;
+   try{
+    r=await fetch(base+path,{method,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store',signal:AbortSignal.timeout(90000)});
+   }catch{throw Error('Conexión interrumpida. Comprueba el catálogo antes de volver a guardar.')}
+   const result=await r.json().catch(()=>({}));
+   if(!r.ok){
+    const help={401:'Credencial caducada o incorrecta.',403:'Revisa Contents → Read and write para Equiselection y los límites de GitHub.',404:'Revisa el acceso a Equiselection y la rama main.',409:'El catálogo cambió. Cierra y vuelve a abrir la ficha.',422:'GitHub rechazó el cambio. Revisa la rama y vuelve a abrir la ficha.'};
+    throw Error((help[r.status]||'GitHub rechazó la operación.')+' ('+r.status+') '+String(result.message||'').replaceAll(token,'***').slice(0,240))
+   }
+   return result
+ }
+ async function load(ref=branch){
+   const f=await api('/contents/'+catalogPath+'?ref='+ref);
+   if(!f.sha||!f.content)throw Error('No se pudo leer el catálogo.');
+   const data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content),c=>c.charCodeAt(0))));
+   productsFrom(data);return {data,sha:f.sha}
+ }
+ async function login(){
+   await api('/branches/'+branch);
+   return load()
+ }
+ async function save(original,product,photos){
+   const head=photos.length?await api('/git/ref/heads/'+branch):null;
+   const {data,sha}=await load(head?head.object.sha:branch);
+   const updated=applyProduct(data,original,product);
+   const message=(original?'Editar ':'Publicar ')+product.id;
+   const content=JSON.stringify(updated,null,2)+'\n';
+   if(!head){
+    const result=await api('/contents/'+catalogPath,'PUT',{branch,message,sha,content:await toBase64(new Blob([content]))});
+    if(!result.commit?.sha)throw Error('GitHub no confirmó el cambio.');
+   }else{
+    const parent=await api('/git/commits/'+head.object.sha);
+    const tree=[{path:catalogPath,mode:'100644',type:'blob',content}];
+    for(const photo of photos){
+     const blob=await api('/git/blobs','POST',{encoding:'base64',content:await toBase64(photo.blob)});
+     tree.push({path:photo.path,mode:'100644',type:'blob',sha:blob.sha})
+    }
+    const root=await api('/git/trees','POST',{base_tree:parent.tree.sha,tree});
+    const commit=await api('/git/commits','POST',{message,tree:root.sha,parents:[head.object.sha]});
+    const ref=await api('/git/refs/heads/'+branch,'PATCH',{sha:commit.sha,force:false});
+    if(ref.object?.sha!==commit.sha)throw Error('GitHub no confirmó la publicación.');
+   }
+   return productsFrom(updated)
+ }
+ return {login,load,save}
+}
+const $=id=>document.getElementById(id), demo=false;
+const add=$('add'),status=$('status'),previews=new Map();
+let products=[],github,filter='',timer;
+const states=['disponible','reservada','vendida'], labels=['Disponible','Reservada','Vendida'];
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let checkId=0;
+function saved(product){
+ const id=++checkId,notice=$('notice');
+ notice.textContent='Guardado en GitHub · Comprobando la tienda…';
+ async function verify(n){
+  if(id!==checkId)return;
+  try{
+   const r=await fetch('https://equiselection.viles.es/data/productos.json?v='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(10000)});
+   if(!r.ok)throw Error();
+   const item=productsFrom(await r.json()).find(x=>x.id===product.id);
+   if(id!==checkId)return;
+   if(JSON.stringify(item)===JSON.stringify(product)){
+    notice.textContent='✓ Publicado en la tienda · '+product.marca+' '+product.modelo+' '+product.talla+' · '+product.estado+(product.estado==='vendida'?'':' · '+product.precio+' €');
+    return
+   }
+  }catch{}
+  if(id!==checkId)return;
+  if(n<40)setTimeout(()=>verify(n+1),15000);
+  else notice.textContent='Guardado en GitHub. No se pudo confirmar la actualización de la tienda. Comprueba la web antes de repetir.';
+ }
+ verify(0)
+}
+function start(){
+ $('welcome').hidden=true;$('panel').hidden=false;$('notice').hidden=false;$('notice').textContent='Tienda real · Guardar publica los cambios en la web';$('exit').hidden=!!demo;render()
+}
+$('exit').onclick=()=>location.reload();
+$('login').onclick=()=>{
+ const d=modal('Acceso privado','<label>Credencial de GitHub<input type="password" name="token" autocapitalize="off" spellcheck="false" autocomplete="off" required></label><small>Usa una credencial con acceso a Contenidos de Equiselection. Solo se conserva en memoria durante esta sesión.</small><a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new">Crear credencial en GitHub ↗</a><small>Selecciona únicamente NataliaVilNov/Equiselection y concede Contents → Read and write.</small>','Entrar');
+ submit(d,async f=>{
+ const c=connect(f.elements.token.value.trim());f.elements.token.value='';
+ products=productsFrom((await c.login()).data);github=c;start()
+ })
+};
+$('search').oninput=render;
+add.onclick=()=>edit();
+function render(){
+ const grid=$('grid'), tabs=$('tabs');tabs.replaceChildren();grid.replaceChildren();
+ ['',...states].forEach((s,i)=>{
+ const b=document.createElement('button');
+ b.textContent=['Todos','Disponibles','Reservados','Vendidos'][i]+' '+products.filter(p=>!s||p.estado===s).length;
+ b.className=s===filter?'on':'';b.setAttribute('aria-pressed',String(s===filter));
+ b.onclick=()=>{filter=s;render();tabs.children[i].focus()};tabs.append(b)
+ });
+ const q=normalize($('search').value.trim());
+ for(const p of products.filter(p=>(!filter||filter===p.estado)&&normalize([p.marca,p.modelo,p.categoria,p.talla].join(' ')).includes(q)).sort((a,b)=>states.indexOf(a.estado)-states.indexOf(b.estado)||String(b.fecha||'').localeCompare(a.fecha||''))){
+ const card=document.createElement('article');
+ card.innerHTML='<button><div class="empty">Sin foto</div><span></span><b></b><small></small></button><button><strong></strong><i>Editar ✎</i></button>';
+ const [full,quick]=card.querySelectorAll('button'),path=p.fotos?.[0];
+ if(path){const img=new Image();img.alt='';img.src=previews.get(path)||'https://equiselection.viles.es/'+path.replace(/^\//,'');img.onerror=()=>img.replaceWith('Sin foto');full.firstChild.replaceWith(img)}
+ const badge=full.querySelector('span');badge.className=p.estado;badge.textContent=labels[states.indexOf(p.estado)]||p.estado;
+ full.querySelector('b').textContent=p.marca;
+ full.querySelector('small').textContent=[p.modelo,p.talla].filter(Boolean).join(' · ');
+ quick.firstChild.textContent=p.precio?new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:0}).format(p.precio):'Sin precio';
+ full.onclick=()=>edit(p);quick.onclick=()=>price(p);grid.append(card)
+ }
+ if(!grid.children.length)grid.textContent='No hay artículos con estos filtros.';
+}
+function price(p){
+ const d=modal('Precio y estado','<b></b><label>Precio (€)<input name="precio" inputmode="decimal" type="number" step=".01" min="0"></label><label>Disponibilidad<select name="estado"></select></label><small>En los artículos vendidos se oculta el precio.</small>','Guardar y publicar');
+ d.querySelector('b').textContent=[p.marca,p.modelo,p.talla].join(' ');
+ const f=d.querySelector('form').elements;
+ states.forEach((s,i)=>f.estado.add(new Option(labels[i],s)));f.estado.value=p.estado;
+ f.precio.value=p.precio??'';f.precio.focus();f.precio.select();
+ submit(d,async()=>{
+ const next={...p,estado:f.estado.value};
+ if(!f.precio.value&&next.estado!=='vendida')throw Error('Indica el precio.');
+ if(f.precio.value)next.precio=Number(f.precio.value);else delete next.precio;
+ try{products=await github.save(p,next,[])}catch(e){if(!demo){const latest=await github.load().catch(()=>null);if(latest){products=productsFrom(latest.data);render()}}throw e}
+ render();saved(next)
+ })
+}
+  function edit(original) {
+    const dialog = modal(original ? 'Editar artículo' : 'Publicar artículo', `
+      <div class="admin-fields">
+        <label>Marca<input name="marca" required maxlength="100"></label>
+        <label>Modelo<input name="modelo" required maxlength="100"></label>
+        <label>Talla<input name="talla"></label>
+        <label>Precio (€)<input name="precio" type="number" min="0" step="0.01" inputmode="decimal"></label>
+        <label>Categoría<select name="categoria"><option>Monturas</option><option>Equipación</option><option>Accesorios</option></select></label>
+        <label>Disponibilidad<select name="estado"><option value="disponible">Disponible</option><option value="reservada">Reservada</option><option value="vendida">Vendida</option></select></label>
+      </div>
+      <label>Titular<input name="titular"></label>
+      <label>Descripción<textarea name="descripcion" rows="4"></textarea></label>
+      <section aria-label="Fotos">
+        <label>Añadir fotos<input type="file" accept="image/*" multiple data-photos></label>
+        <p>Hasta 10 fotos. La primera será la portada.</p>
+        <ol class="admin-photos"></ol>
+      </section>
+      <details class="admin-extra">
+        <summary>Más detalles</summary>
+        <label>Fecha de publicación<input name="fecha" type="date"></label>
+        <label><input name="novedad" type="checkbox"> Nueva entrada</label>
+        <label><input name="destacado" type="checkbox"> Destacada</label>
+        <label>Enlace de pago<input name="checkoutUrl" type="url"></label>
+        <div data-specs></div>
+        <button type="button" data-add-spec>Añadir especificación</button>
+      </details>`, original ? 'Guardar y publicar' : 'Publicar');
+
+    const form = dialog.querySelector('form');
+    const fields = ['marca', 'modelo', 'talla', 'categoria', 'estado', 'titular', 'descripcion', 'fecha', 'checkoutUrl'];
+    const today = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(new Date());
+    const defaults = { categoria: 'Monturas', estado: 'disponible', fecha: today };
+    for (const name of fields) form.elements[name].value = (original ?? defaults)[name] ?? '';
+    for (const name of ['categoria', 'estado']) {
+      const select = form.elements[name];
+      if (!select.value && original?.[name]) select.add(new Option(original[name], original[name], true, true));
+    }
+    form.elements.precio.value = original?.precio ?? '';
+    form.elements.novedad.checked = original?.novedad ?? !original;
+    form.elements.destacado.checked = !!original?.destacado;
+
+    const specs = form.querySelector('[data-specs]');
+    function addSpec(spec = {}) {
+      const row = document.createElement('div');
+      row.className = 'admin-spec';
+      row.innerHTML = '<label>Concepto<input required></label><label>Valor<input required></label><button type="button" aria-label="Quitar especificación">×</button>';
+      const [label, value] = row.querySelectorAll('input');
+      label.value = spec.etiqueta ?? '';
+      value.value = spec.valor ?? '';
+      row.querySelector('button').onclick = () => row.remove();
+      specs.append(row);
+      return label;
+    }
+    for (const spec of original?.especificaciones ?? []) addSpec(spec);
+    form.querySelector('[data-add-spec]').onclick = () => addSpec().focus();
+
+    const photos = (original?.fotos ?? []).map(path => ({ path, url: previews.get(path) || path.replace(/^\//, '') }));
+    const photoList = form.querySelector('.admin-photos');
+    const picker = form.querySelector('[data-photos]');
+    const message = form.querySelector('[role=alert]');
+    function drawPhotos() {
+      photoList.replaceChildren();
+      photos.forEach((photo, index) => {
+        const row = document.createElement('li');
+        row.innerHTML = '<img alt=""><button type="button">Hacer portada</button><button type="button">Quitar</button>';
+        row.querySelector('img').src = photo.url;
+        const [cover, remove] = row.querySelectorAll('button');
+        cover.textContent = index === 0 ? 'Portada' : 'Hacer portada';
+        cover.disabled = index === 0;
+        cover.onclick = () => {
+          photos.unshift(...photos.splice(index, 1));
+          drawPhotos();
+          photoList.querySelector('button:last-child')?.focus();
+        };
+        remove.setAttribute('aria-label', 'Quitar foto ' + (index + 1));
+        remove.onclick = () => {
+          photos.splice(index, 1);
+          if (photo.blob) URL.revokeObjectURL(photo.url);
+          drawPhotos();
+          picker.focus();
+        };
+        photoList.append(row);
+      });
+    }
+
+    picker.addEventListener('change', async () => {
+      const files = [...picker.files];
+      picker.value = '';
+      message.textContent = '';
+      if (photos.length + files.length > 10) {
+        message.textContent = 'Puedes añadir hasta 10 fotos en total.';
+        return;
+      }
+      form.querySelector('fieldset').disabled = true;
+      try {
+        for (const file of files) {
+          try {
+            const blob = await resizePhoto(file);
+            photos.push({ blob, url: URL.createObjectURL(blob), path: '/assets/img/productos/' + crypto.randomUUID() + '.jpg' });
+          } catch {
+            message.textContent = 'Alguna foto no se pudo abrir. Prueba con una imagen JPG o PNG.';
+          }
+        }
+      } finally {
+        drawPhotos();
+        form.querySelector('fieldset').disabled = false;
+      }
+    });
+    drawPhotos();
+    dialog.addEventListener('close', () => {
+      for (const photo of photos) {
+        if (photo.blob && !previews.has(photo.path)) URL.revokeObjectURL(photo.url);
+      }
+    });
+
+    const id = original?.id ?? crypto.randomUUID();
+    submit(dialog, async () => {
+      if ((!original || original.fotos?.length) && !photos.length) throw new Error('Añade al menos una foto.');
+      const product = { ...original, id };
+      for (const name of fields) product[name] = form.elements[name].value.trim();
+      if (!product.marca || !product.modelo) throw new Error('Escribe una marca y un modelo.');
+      if (product.checkoutUrl && !/^https:\/\//i.test(product.checkoutUrl)) {
+        throw new Error('El enlace de pago debe empezar por https://.');
+      }
+      const price = form.elements.precio.value;
+      if (!price && product.estado !== 'vendida') throw Error('Indica el precio.');
+      if (price === '') delete product.precio;
+      else product.precio = Number(price);
+      product.novedad = form.elements.novedad.checked;
+      product.destacado = form.elements.destacado.checked;
+      product.especificaciones = [...specs.children].map(row => {
+        const [label, value] = row.querySelectorAll('input');
+        return { etiqueta: label.value.trim(), valor: value.value.trim() };
+      });
+      product.fotos = photos.map(photo => photo.path);
+      const uploads = photos.filter(photo => photo.blob);
+      try {
+        products = await github.save(original, product, uploads.map(photo => ({
+          path: photo.path.slice(1), blob: photo.blob
+        })));
+      } catch (error) {
+        const { data } = await github.load().catch(() => ({}));
+        if (data) {
+          products = productsFrom(data);
+          render();
+        }
+        throw error;
+      }
+      for (const photo of uploads) previews.set(photo.path, photo.url);
+      render();
+      if(!original){filter='';$('search').value='';render();window.scrollTo(0,0)} saved(product);
+
+    });
+  }
+
+function modal(title, content, action) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'admin-editor';
+  dialog.setAttribute('aria-labelledby', 'admin-heading');
+  dialog.innerHTML = `<form><fieldset>
+    <header><h2 id="admin-heading">${title}</h2><button type="button" data-close aria-label="Cerrar">×</button></header>
+    <div class="admin-body">${content}</div>
+    <footer><p role="alert"></p><button type="submit">${action}</button></footer>
+  </fieldset></form>`;
+  dialog.querySelector('[data-close]').onclick = () => dialog.close();
+  dialog.addEventListener('cancel', event => {
+    if (dialog.querySelector('fieldset').disabled) event.preventDefault();
+  });
+  dialog.addEventListener('close', () => dialog.remove());
+  document.body.append(dialog);
+  dialog.showModal();
+  return dialog;
+}
+
+function submit(dialog, handler) {
+  const form = dialog.querySelector('form');
+  const fieldset = form.querySelector('fieldset');
+  const message = form.querySelector('[role=alert]');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (fieldset.disabled) return;
+    if (!form.reportValidity()) return;
+    fieldset.disabled = true;
+    message.textContent = 'Un momento…';
+    try {
+      await handler(form);
+      dialog.close();
+    } catch (error) {
+      message.textContent = error.message || 'No se pudo completar la operación.';
+    } finally {
+      fieldset.disabled = false;
+    }
+  });
+}
+
+async function resizePhoto(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    const scale = Math.min(1, 1400 / Math.max(image.naturalWidth, image.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.84));
+    if (!blob) throw new Error('No se pudo preparar la foto.');
+    return blob;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+</script></body></html>
