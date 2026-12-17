@@ -111,3 +111,6 @@ body{background:#f5f8fb}
 /* El blanco se vuelve negro y la mezcla screen lo integra en el fondo del pie. */
 .pie{isolation:isolate}
 .pie__logo{filter:grayscale(1) invert(1);mix-blend-mode:screen}
+
+/* Fotos verticales con margen blanco verificado */
+:is(.tarjeta__marco,.galeria__principal) img:is([src$="058b6bee-8d69-4cb6-b0b4-f79a05994e20.jpg"],[src$="f135d44f-e144-4f9d-8300-643fb0403be9.jpg"],[src$="dc25b863-ac08-4211-b3a1-0c23c5d3e325.jpg"],[src$="c56e3789-534f-4fb4-a415-23d3d4e8899f.jpg"]){scale:1.33}
