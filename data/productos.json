@@ -831,5 +831,24 @@
       "/assets/img/productos/dc25b863-ac08-4211-b3a1-0c23c5d3e325.jpg",
       "/assets/img/productos/c56e3789-534f-4fb4-a415-23d3d4e8899f.jpg"
     ]
+  },
+  {
+    "id": "2e237a86-7361-4eb0-b3d5-724dedffb76b",
+    "marca": "Antarès",
+    "modelo": "Connexion",
+    "talla": "16,5”",
+    "categoria": "Monturas",
+    "estado": "vendida",
+    "titular": "Montura Antarès Connexion 16,5”",
+    "descripcion": "",
+    "fecha": "2026-12-17",
+    "checkoutUrl": "",
+    "precio": 900,
+    "novedad": true,
+    "destacado": false,
+    "especificaciones": [],
+    "fotos": [
+      "/assets/img/productos/c3c5dcb6-5ac9-47b2-b5c2-a53804cf9cf3.jpg"
+    ]
   }
 ]
