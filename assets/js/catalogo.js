@@ -78,7 +78,8 @@
       ? `<img src="${esc(foto)}" alt="${esc(p.marca)} ${esc(p.modelo)}" loading="lazy">`
       : `<div class="sin-foto"><img src="assets/img/isotipo.png" alt=""></div>`;
 
-    const meta = [p.talla, p.titular].filter(Boolean).map(esc).join(' · ');
+    const talla = p.talla && !p.titular?.trim().endsWith(p.talla) ? p.talla : '';
+    const meta = [talla, p.titular].filter(Boolean).map(esc).join('<br>');
 
     const enlace = `
       <a class="tarjeta ${vendida ? 'tarjeta--vendida' : ''}" href="montura.html?id=${encodeURIComponent(p.id)}">
@@ -175,7 +176,7 @@
       const datos = await res.json();
       if (!admin) PRODUCTOS = Array.isArray(datos) ? datos : (datos.productos ?? []);
     } catch (e) {
-      console.error('EquiSelection · error al cargar el catálogo:', e);
+      console.error('EquiSelection, error al cargar el catálogo:', e);
       rejilla.innerHTML = '<p class="vacio">No se ha podido cargar el catálogo.</p>';
       return;
     }
