@@ -788,9 +788,11 @@
     "titular": "¡Tu próxima CWD te espera!",
     "descripcion": "Montura de salto de doble cuero, 17,5”, con asiento semiprofundo y faldón adelantado.",
     "fotos": [
-      "/assets/img/productos/675aee1b-3515-472f-9191-891f812cdca8.jpeg",
-      "/assets/img/productos/e7a0083b-a33e-41e3-9fb6-3ef316c7d13d.jpeg"
-    ]
+      "/assets/img/productos/9d509f41-2483-4987-873d-a3309bd2620e.jpg",
+      "/assets/img/productos/8d31bd22-67e6-4a35-8225-0d782385e920.jpg"
+    ],
+    "checkoutUrl": "",
+    "especificaciones": []
   },
   {
     "id": "b9b1baaa-fc28-476a-b7c0-8e87fd9708ba",
