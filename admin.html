@@ -261,6 +261,11 @@ function price(p){
         <label>Disponibilidad<select name="estado"><option value="disponible">Disponible</option><option value="reservada">Reservada</option><option value="vendida">Vendida</option></select></label>
       </div>
       <label>Titular<input name="titular"></label>
+      <div data-draft hidden>
+        <label><input type="checkbox" data-auto> Descripción automática</label>
+        <small data-note style="display:block;line-height:1.45;margin:8px 0"></small>
+        <button type="button" data-another>Otra versión</button>
+      </div>
       <label>Descripción<textarea name="descripcion" rows="4"></textarea></label>
       <section aria-label="Fotos">
         <label>Añadir fotos<input type="file" accept="image/*" multiple data-photos></label>
@@ -311,7 +316,44 @@ function price(p){
     const photoList = form.querySelector('.admin-photos');
     const picker = form.querySelector('[data-photos]');
     const message = form.querySelector('[role=alert]');
+    const autoBox=form.querySelector('[data-draft]');
+    const note=form.querySelector('[data-note]');
+    const desc=form.elements.descripcion;
+    const autoCheck=form.querySelector('[data-auto]');
+    const another=form.querySelector('[data-another]');
+    let version=0;
+    function draft(){
+      const e=form.elements;
+      const active=!original&&e.categoria.value==='Monturas';
+      autoBox.hidden=!active;
+      if(!autoCheck.checked)return;
+      if(!active){if(!original)desc.value='';return}
+      const details=[...specs.children].map(row=>[...row.querySelectorAll('input')].map(i=>i.value));
+      const tones=photos.map(p=>p.tone);
+      const fields={marca:e.marca.value,modelo:e.modelo.value,talla:e.talla.value,titular:e.titular.value};
+      desc.value=saddleText(fields,details,tones,version);
+      another.disabled=!desc.value;
+      note.textContent=!desc.value?'Al escribir marca y modelo aparecerá aquí una propuesta.':
+        'Revisa el texto y el color antes de publicar. Puedes añadir año, asiento o faldón en Más detalles.';
+    }
+    autoCheck.checked=!original;
+    desc.addEventListener('input',()=>{
+      autoCheck.checked=false;
+      note.textContent='Se conservará tu texto. Activa la sugerencia para volver a generarlo.';
+      another.disabled=true
+    });
+    autoCheck.onchange=()=>{
+      if(autoCheck.checked&&desc.value.trim()&&!confirm('¿Sustituir tu texto por una nueva propuesta?'))autoCheck.checked=false;
+      another.disabled=!autoCheck.checked;
+      if(!autoCheck.checked)note.textContent='Puedes escribir tu propia descripción.';
+      draft()
+    };
+    another.onclick=()=>{version++;draft()};
+    form.addEventListener('input',ev=>{if(ev.target!==desc&&ev.target!==autoCheck)draft()});
+    form.elements.categoria.addEventListener('change',draft);
+    new MutationObserver(draft).observe(specs,{childList:true});
     function drawPhotos() {
+      draft();
       photoList.replaceChildren();
       photos.forEach((photo, index) => {
         const row = document.createElement('li');
@@ -348,8 +390,8 @@ function price(p){
       try {
         for (const file of files) {
           try {
-            const blob = await resizePhoto(file);
-            photos.push({ blob, url: URL.createObjectURL(blob), path: '/assets/img/productos/' + crypto.randomUUID() + '.jpg' });
+            const {blob,tone} = await resizePhoto(file);
+            photos.push({ blob, tone, url: URL.createObjectURL(blob), path: '/assets/img/productos/' + crypto.randomUUID() + '.jpg' });
           } catch {
             message.textContent = 'Alguna foto no se pudo abrir. Prueba con una imagen JPG o PNG.';
           }
@@ -368,6 +410,7 @@ function price(p){
 
     const id = original?.id ?? crypto.randomUUID();
     submit(dialog, async () => {
+      draft();
       if ((!original || original.fotos?.length) && !photos.length) throw new Error('Añade al menos una foto.');
       const product = { ...original, id };
       for (const name of fields) product[name] = form.elements[name].value.trim();
@@ -446,6 +489,80 @@ function submit(dialog, handler) {
   });
 }
 
+function photoTone(pixels,w,h){
+  // Ignore the upper watermark. Only classify isolated items on a light background.
+  let edge=0,white=0,total=0,brown=0,black=0,shade=0,light=0;
+  for(let y=Math.floor(h*.38);y<h;y++)for(let x=0;x<w;x++){
+    const i=4*(y*w+x),r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+    const hi=Math.max(r,g,b),lo=Math.min(r,g,b);
+    if(x<w*.03||x>=w*.97||y>=h*.98){edge++;if(lo>225)white++}
+    if(lo>215)continue;
+    total++;
+    if(r>g+5 && g>=b-2 && r-b>12 && r-b<115 && r<195 && g<155){
+      brown++;shade+=r;if(r>105)light++
+    }else if(hi<85 && hi-lo<11)black++
+  }
+  if(white<edge*.78 || total<w*h*.13)return '';
+  if(brown>total*.43 && black<total*.42)return shade/brown<86 && light<brown*.25?'marrón oscuro':'marrón';
+  return black>total*.82?'negro':'';
+}
+function readTone(canvas){
+  try{
+    const c=document.createElement('canvas');
+    c.width=160;c.height=Math.min(320,Math.round(160*canvas.height/canvas.width));
+    const ctx=c.getContext('2d');
+    ctx.drawImage(canvas,0,0,c.width,c.height);
+    return photoTone(ctx.getImageData(0,0,c.width,c.height).data,c.width,c.height)
+  }catch{return ''}
+}
+function saddleText(fields,details,tones,variant){
+  const clean=s=>String(s||'').trim().replace(/\s+/g,' ');
+  const key=s=>normalize(clean(s));
+  const spec=Object.fromEntries(details.filter(([k,v])=>clean(k)&&clean(v)).map(([k,v])=>[key(k),clean(v).replace(/\.$/,'')]));
+  const brand=clean(fields.marca),model=clean(fields.modelo);
+  if(!brand||!model)return '';
+  const size=clean(fields.talla||spec.talla).replace(/\s*(?:["”″]|pulgadas?|pulg\.?)$/i,'').replace(/^(\d+)\.(\d+)$/,'$1,$2');
+  const measure=/^\d{2}(,\d+)?$/.test(size)?size+' pulgadas':size;
+  const headline=clean(fields.titular);
+  const year=/^(19|20)\d\d$/.test(spec.ano)?spec.ano:(headline.match(/\b(?:19|20)\d{2}\b/)||[])[0]||'';
+  const colors=tones.filter(Boolean);
+  const detected=colors.length&&colors.every(t=>t.startsWith('marrón'))?(colors.every(t=>t==='marrón oscuro')?'marrón oscuro':'marrón'):colors.length&&colors.every(t=>t==='negro')?'negro':'';
+  const namedColor=(headline.match(/\b(?:marrón oscuro|marrón claro|marrón|castaño|avellana|negro|tabaco|chocolate|burdeos)\b/i)||[])[0];
+  const color=spec.color||namedColor?.toLowerCase()||(/marr[oó]n|negr[oa]|castañ[oa]|avellana|cognac|tabaco|chocolate|burdeos/i.test([fields.titular,model,spec.acabado].join(' '))?'':detected);
+  const named=key(model).startsWith(key(brand))?model:brand+' '+model;
+  const title=/^montura de /i.test(model)?model+' '+brand:named;
+  const date=year&&!title.includes(year)?' de '+year:'';
+  const sized=measure&&!title.includes(size)?measure:'';
+  const tone=color&&!key(title).includes(key(color))?' en color '+color:'';
+  const extras=[];
+  for(const [k,v] of [['asiento',spec.asiento],['faldón',spec.faldon],['acabado',spec.acabado],['puente',spec.puente]]){
+    if(v)extras.push(key(v).startsWith(key(k))?v:k+' '+v)
+  }
+  const join=list=>list.length<2?list.join(''):list.slice(0,-1).join(', ')+' y '+list.at(-1);
+  const parts=[];
+  if(variant%3===0 && spec.asiento && sized){
+    parts.push(title+date+tone);
+    parts.push('El asiento es '+spec.asiento.replace(/^asiento /i,'')+' y mide '+sized);
+    if(extras.length>1)parts.push('Lleva '+join(extras.slice(1)))
+  }else if(variant%3===0){
+    parts.push(title+date+tone+(sized?', con asiento de '+sized:''));
+    
+    if(extras.length)parts.push('Lleva '+join(extras))
+  }else if(variant%3===1){
+    parts.push(title+tone+(date?', del año '+year:''));
+    if(sized)parts.push('El asiento mide '+sized);
+    if(extras.length)parts.push('Tiene '+join(extras))
+  }else{
+    parts.push(title+date+(sized?', talla '+sized:'')+(tone?', en color '+color:''));
+    if(extras.length)parts.push('Este modelo lleva '+join(extras))
+  }
+  if(spec.incluye)parts.push('Incluye '+spec.incluye.replace(/^(?:con|incluye) /i,''));
+  for(const k of ['configuracion','observaciones','detalles','estado de conservacion']){
+    if(spec[k])parts.push(spec[k].charAt(0).toUpperCase()+spec[k].slice(1))
+  }
+  return parts.map(s=>s.trim()+(/[.!?]$/.test(s)?'':'.')).join(' ')
+}
+
 async function resizePhoto(file) {
   const url = URL.createObjectURL(file);
   try {
@@ -482,7 +599,7 @@ async function resizePhoto(file) {
     context.drawImage(image,0,trim,w,h-2*trim,0,0,canvas.width,canvas.height);
     const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.84));
     if (!blob) throw new Error('No se pudo preparar la foto.');
-    return blob;
+    return {blob,tone:readTone(canvas)};
   } finally {
     URL.revokeObjectURL(url);
   }
