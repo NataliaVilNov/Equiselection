@@ -852,5 +852,25 @@
     "fotos": [
       "/assets/img/productos/c3c5dcb6-5ac9-47b2-b5c2-a53804cf9cf3.jpg"
     ]
+  },
+  {
+    "id": "f14c5443-9f3d-4632-958e-0b4fadad78cb",
+    "marca": "CWD",
+    "modelo": "Monofaldón",
+    "talla": "18”",
+    "categoria": "Monturas",
+    "estado": "disponible",
+    "titular": "Montura CWD 18” Monofaldón",
+    "descripcion": "CWD Monofaldón en color marrón oscuro, con asiento de 18 pulgadas. En excelente estado. \nPerfecta para disciplinas como salto de obstáculos, cross o RAID.",
+    "fecha": "2026-12-25",
+    "checkoutUrl": "",
+    "precio": 1750,
+    "novedad": true,
+    "destacado": false,
+    "especificaciones": [],
+    "fotos": [
+      "/assets/img/productos/e49e6af7-4fc2-4ad2-89dc-1e768057d87b.jpg",
+      "/assets/img/productos/197818d6-d576-42d4-80f9-d8c274fa537c.jpg"
+    ]
   }
 ]
